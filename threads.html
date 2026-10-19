@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Back to Crosspost Studio</title>
+<!--
+  Threads only returns sign-ins to https pages. This page passes the result straight on to
+  Crosspost Studio on your own computer (http://localhost:5178). It sends nothing anywhere else,
+  stores nothing, and loads nothing from other sites.
+-->
+<body style="font:16px/1.5 system-ui,sans-serif;background:#eceff3;color:#161a20;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px">
+<div style="background:#fff;border:1px solid #d8dde5;border-radius:12px;padding:28px;max-width:440px">
+  <h1 style="font-size:20px;margin:0 0 8px">Back to Crosspost Studio…</h1>
+  <p style="margin:0" id="msg">If nothing happens, make sure Crosspost Studio is open on this computer, then <a id="go" href="#">continue</a>.</p>
+</div>
+<script>
+  // Only the sign-in fields are passed on. Threads adds "#_" to the end of the code.
+  var q = new URLSearchParams(location.search), out = new URLSearchParams();
+  ['code', 'state', 'error', 'error_reason', 'error_description'].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k).replace(/#_$/, '')); });
+  var url = 'http://localhost:5178/oauth/threads/callback?' + out.toString();
+  document.getElementById('go').href = url;
+  if (out.get('state')) location.replace(url);
+  else document.getElementById('msg').textContent = 'This page finishes Threads sign-in for Crosspost Studio. Start from Connect in the app.';
+</script>
+</body>
+</html>
